@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cozy Loaf - Artisanal Bakery</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Patrick Hand (handwritten) and Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    
+    <!-- Animate on Scroll (AOS) CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome (for Dark Mode Icon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* This <style> block contains all the custom CSS.
+          We define CSS variables for our color theme to make Dark Mode easy.
+        */
+
+        :root {
+            --font-heading: 'Patrick Hand', cursive;
+            --font-body: 'Inter', sans-serif;
+            
+            --color-bg: #FFF7FB; /* Very Light Pink */
+            --color-text: #5D4037; /* Warm Dark Brown */
+            --color-accent: #FFC0CB; /* Pastel Pink */
+            --color-accent-2: #B4E2D5; /* Soft Mint */
+            --color-card-bg: #ffffff;
+            --color-shadow: rgba(93, 64, 55, 0.1);
+            --color-border: rgba(93, 64, 55, 0.2);
+        }
+
+        /* Dark Mode Theme */
+        html.dark {
+            --color-bg: #3A2C2B; /* Dark Rose-Brown */
+            --color-text: #F5E9ED; /* Light Pink-Cream */
+            --color-accent: #FFC0CB; /* Pastel Pink */
+            --color-accent-2: #B4E2D5; /* Soft Mint */
+            --color-card-bg: #4D3A39;
+            --color-shadow: rgba(0, 0, 0, 0.2);
+            --color-border: rgba(245, 233, 237, 0.2);
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-body);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            /* Hide the default cursor */
+            cursor: none;
+        }
+        
+        /* Custom Cursor Styles */
+        #cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--color-accent);
+            border-radius: 50%;
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            transition: transform 0.1s ease-out;
+        }
+        #cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--color-accent);
+            border-radius: 50%;
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            transition: transform 0.2s ease-out, opacity 0.2s ease;
+        }
+        
+        /* Scale cursor on hover over links/buttons */
+        body:has(a:hover, button:hover, .menu-card:hover) #cursor-outline {
+            transform: scale(1.5);
+            opacity: 0.5;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            letter-spacing: 1px;
+        }
+
+        /* Re-usable "stamp" font style */
+        .stamp-font {
+            font-family: var(--font-heading);
+        }
+
+        /* Parallax Hero Section */
+        .parallax-hero {
+            background-image: url('https://placehold.co/1920x1080/FFF7FB/5D4037?text=The+Cozy+Loaf&font=patrick-hand');
+            /* This creates the simple parallax effect */
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Dark mode for parallax */
+        html.dark .parallax-hero {
+            background-image: url('https://placehold.co/1920x1080/3A2C2B/F5E9ED?text=The+Cozy+Loaf&font=patrick-hand');
+        }
+
+        /* Header Navigation */
+        header {
+            background-color: var(--color-bg);
+            transition: background-color 0.3s ease;
+        }
+        nav a {
+            position: relative;
+            padding-bottom: 4px;
+            text-decoration: none;
+            color: var(--color-text);
+        }
+        /* Microinteraction: Underline effect */
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* "Index Card" Menu Item Style */
+        .menu-card {
+            background-color: var(--color-card-bg);
+            border: 1px dashed var(--color-border);
+            border-radius: 8px;
+            box-shadow: 3px 3px 8px var(--color-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        /* Microinteraction: Card hover effect */
+        .menu-card:hover {
+            transform: translateY(-5px) rotate(1deg) scale(1.02);
+            box-shadow: 6px 6px 12px var(--color-shadow);
+        }
+        
+        .menu-card img {
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+
+        /* Oven Timer Style */
+        #oven-timer {
+            background-color: var(--color-card-bg);
+            border: 2px solid var(--color-border);
+            box-shadow: 3px 3px 8px var(--color-shadow);
+        }
+        
+        /* Animated SVG Whisk */
+        #animated-whisk {
+            width: 100px;
+            height: 100px;
+            animation: whisk-animation 1.5s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        
+        @keyframes whisk-animation {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            75% { transform: rotate(-15deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Dark Mode Toggle Button */
+        #dark-mode-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--color-card-bg);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+            box-shadow: 0 4px 8px var(--color-shadow);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        #dark-mode-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* 3D Canvas */
+        #muffin-canvas {
+            width: 100%;
+            height: 400px;
+            display: block;
+            border-radius: 8px;
+        }
+        
+        /* Form Inputs */
+        .form-input {
+            background-color: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            color: var(--color-text);
+            border-radius: 8px;
+            padding: 0.75rem;
+            width: 100%;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(232, 160, 154, 0.3);
+        }
+        
+        /* Button Style */
+        .btn {
+            background-color: var(--color-accent);
+            color: #ffffff;
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(232, 160, 154, 0.4);
+        }
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Welcome Popup Modal Styles */
+        .welcome-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .welcome-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .welcome-modal-content {
+            background-color: var(--color-card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 25px var(--color-shadow);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .welcome-modal.show .welcome-modal-content {
+            transform: scale(1);
+        }
+        .welcome-modal h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .welcome-modal p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .welcome-modal .btn {
+            margin: 0 auto;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Custom Cursor Elements -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+
+    <!-- Welcome Popup Modal -->
+    <div id="welcome-modal" class="welcome-modal">
+        <div class="welcome-modal-content">
+            <h2 class="stamp-font text-5xl">Welcome!</h2>
+            <p class="stamp-font">Freshly baked goodness, straight from the heart. Enjoy your visit to The Cozy Loaf!</p>
+            <button id="close-welcome" class="btn">Let's Bake!</button>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 w-full shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-3xl stamp-font font-bold">The Cozy Loaf</a>
+            <div class="space-x-6 hidden md:block">
+                <a href="#home" class="text-lg">Home</a>
+                <a href="#menu" class="text-lg">Menu</a>
+                <a href="#showcase" class="text-lg">Showcase</a>
+                <a href="#kitchen" class="text-lg">Live Kitchen</a>
+                <a href="#about" class="text-lg">About</a>
+                <a href="#contact" class="text-lg">Contact</a>
+            </div>
+            <!-- Mobile nav would go here if needed -->
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Home Section (Hero) -->
+        <section id="home" class="parallax-hero h-[80vh] flex flex-col items-center justify-center relative text-center text-white">
+            <div class="absolute inset-0 bg-black/30"></div> <!-- Dark overlay for readability -->
+            <div class="relative z-10 p-4" data-aos="fade-up">
+                <h1 class="text-7xl md:text-9xl stamp-font" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Welcome</h1>
+                <p class="text-2xl mt-4 stamp-font" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">Freshly baked goodness, straight from the heart.</p>
+                
+                <!-- Real-time Oven Timer -->
+                <div id="oven-timer" class="inline-block mt-8 p-4 rounded-lg shadow-lg text-xl md:text-2xl" data-aos="zoom-in" data-aos-delay="500">
+                    <span class="font-bold stamp-font">Next from the oven:</span>
+                    <span id="oven-item" class="ml-2">Sourdough Loaf</span>
+                    <span class="font-bold">in</span>
+                    <span id="oven-countdown" class="ml-1 font-mono">14:59</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section (CSS Grid) -->
+        <section id="menu" class="py-20 container mx-auto px-6">
+            <h2 class="text-6xl stamp-font text-center mb-12" data-aos="fade-up">Our Daily Bake</h2>
+            
+            <!-- This is the CSS Grid layout -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Menu Card 1 -->
+                <div class="menu-card" data-aos="fade-up" data-aos-delay="100">
+                    <!-- Lazy Loaded Image -->
+                    <img src="https://placehold.co/600x400/FFC0CB/ffffff?text=Croissant" alt="Flaky Croissant" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-3xl stamp-font mb-2">Flaky Croissants</h3>
+                        <p class="mb-4">Buttery, light, and perfectly layered. A morning classic.</p>
+                        <span class="text-2xl stamp-font text-accent">$3.50</span>
+                    </div>
+                </div>
+                
+                <!-- Menu Card 2 -->
+                <div class="menu-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://placehold.co/600x400/B4E2D5/ffffff?text=Sourdough" alt="Sourdough Loaf" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-3xl stamp-font mb-2">Rustic Sourdough</h3>
+                        <p class="mb-4">Our signature loaf with a tangy flavor and chewy crust.</p>
+                        <span class="text-2xl stamp-font text-accent">$8.00</span>
+                    </div>
+                </div>
+                
+                <!-- Menu Card 3 -->
+                <div class="menu-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://placehold.co/600x400/FFC0CB/5D4037?text=Muffin" alt="Blueberry Muffin" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-3xl stamp-font mb-2">Blueberry Muffin</h3>
+                        <p class="mb-4">Bursting with fresh blueberries and a hint of lemon zest.</p>
+                        <span class="text-2xl stamp-font text-accent">$4.00</span>
+                    </div>
+                </div>
+                
+                <!-- Menu Card 4 (with Animated SVG) -->
+                <div class="menu-card flex flex-col items-center justify-center min-h-[300px] p-6" data-aos="fade-up" data-aos-delay="400">
+                    <!-- Animated SVG Whisk -->
+                    <svg id="animated-whisk" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M50 90 V 40 C 50 20, 70 20, 70 40 V 50" />
+                        <path d="M50 90 V 40 C 50 20, 30 20, 30 40 V 50" />
+                        <path d="M50 90 V 45 C 50 25, 60 25, 60 45 V 50" />
+                        <path d="M50 90 V 45 C 50 25, 40 25, 40 45 V 50" />
+                        <path d="M50 90 V 48 C 50 30, 55 30, 55 48" />
+                        <path d="M50 90 V 48 C 50 30, 45 30, 45 48" />
+                    </svg>
+                    <h3 class="text-3xl stamp-font mt-4">Made with Love</h3>
+                    <p class="text-center">...and a lot of whisking!</p>
+                </div>
+                
+            </div>
+        </section>
+        
+        <!-- 3D Product Showcase Section -->
+        <section id="showcase" class="py-20 bg-[var(--color-card-bg)] dark:bg-[var(--color-bg)]">
+            <div class="container mx-auto px-6">
+                <h2 class="text-6xl stamp-font text-center mb-6" data-aos="fade-up">See Our Craft</h2>
+                <p class="text-xl text-center max-w-2xl mx-auto mb-8" data-aos="fade-up" data-aos-delay="100">
+                    Interact with our digital muffin! This is a 3D model rendered right in your browser. Click and drag to rotate.
+                </p>
+                <div data-aos="zoom-in" data-aos-delay="200">
+                    <canvas id="muffin-canvas"></canvas>
+                </div>
+
+                <!-- NEW: Bakery Showcase Projects -->
+                <div class="mt-20">
+                    <h3 class="text-5xl stamp-font text-center mb-12" data-aos="fade-up">Our Feature Creations</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        
+                        <!-- Showcase Card 1: Wedding Cake -->
+                        <div class="menu-card" data-aos="fade-up" data-aos-delay="100">
+                            <img src="https://placehold.co/600x400/FFC0CB/5D4037?text=Artisan+Wedding+Cake" alt="Artisan Wedding Cake" class="w-full h-64 object-cover" loading="lazy">
+                            <div class="p-6">
+                                <h4 class="text-3xl stamp-font mb-2">Artisan Wedding Cakes</h4>
+                                <p class="mb-4">Custom-designed tiered cakes for your special day, made with the finest ingredients.</p>
+                            </div>
+                        </div>
+
+                        <!-- Showcase Card 2: Macaron Tower -->
+                        <div class="menu-card" data-aos="fade-up" data-aos-delay="200">
+                            <img src="https://placehold.co/600x400/B4E2D5/5D4037?text=Macaron+Tower" alt="Macaron Tower" class="w-full h-64 object-cover" loading="lazy">
+                            <div class="p-6">
+                                <h4 class="text-3xl stamp-font mb-2">Colorful Macaron Towers</h4>
+                                <p class="mb-4">A stunning centerpiece for any party, available in a variety of flavors and colors.</p>
+                            </div>
+                        </div>
+
+                        <!-- Showcase Card 3: Holiday Baskets -->
+                        <div class="menu-card" data-aos="fade-up" data-aos-delay="300">
+                            <img src="https://placehold.co/600x400/FFC0CB/5D4037?text=Holiday+Gift+Basket" alt="Holiday Gift Basket" class="w-full h-64 object-cover" loading="lazy">
+                            <div class="p-6">
+                                <h4 class="text-3xl stamp-font mb-2">Holiday Gift Baskets</h4>
+                                <p class="mb-4">Curated baskets filled with our best-selling cookies, breads, and seasonal treats.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- END: Bakery Showcase Projects -->
+
+            </div>
+        </section>
+
+        <!-- Live Kitchen Counter Section (NEW) -->
+        <section id="kitchen" class="py-20 container mx-auto px-6">
+            <h2 class="text-6xl stamp-font text-center mb-12" data-aos="fade-up">From Our Kitchen</h2>
+            <p class="text-xl text-center max-w-2xl mx-auto mb-8" data-aos="fade-up" data-aos-delay="100">
+                See what's happening in our kitchen right now! Our current batch of sourdough is proofing.
+            </p>
+            <div id="proofing-timer-container" class="max-w-md mx-auto p-8 rounded-lg shadow-lg text-center" style="background-color: var(--color-card-bg); border: 2px solid var(--color-border);" data-aos="zoom-in" data-aos-delay="200">
+                <h3 class="text-4xl stamp-font mb-4">Sourdough Proofing Timer</h3>
+                <span id="proofing-timer" class="text-6xl font-mono" style="color: var(--color-accent-2);">00:00:00</span>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-6xl stamp-font mb-8" data-aos="fade-up">Our Story</h2>
+                <p class="text-lg mb-4" data-aos="fade-up" data-aos-delay="100">
+                    The Cozy Loaf started in a small kitchen with a big dream: to bring people together with the simple joy of fresh-baked bread. We believe in using quality ingredients, time-honored techniques, and a little bit of love in every batch.
+                </p>
+                <p class="text-lg" data-aos="fade-up" data-aos-delay="200">
+                    We're not just a bakery; we're a part of the community. Come say hi, grab a warm croissant, and be part of our story.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-[var(--color-card-bg)] dark:bg-[var(--color-bg)]">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <h2 class="text-6xl stamp-font text-center mb-12" data-aos="fade-up">Get in Touch</h2>
+                <form class="space-y-6" data-aos="fade-up" data-aos-delay="100">
+                    <div>
+                        <label for="name" class="block text-xl stamp-font mb-2">Name</label>
+                        <input type="text" id="name" name="name" class="form-input">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-xl stamp-font mb-2">Email</label>
+                        <input type="email" id="email" name="email" class="form-input">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-xl stamp-font mb-2">Message</label>
+                        <textarea id="message" name="message" rows="5" class="form-input"></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center">
+        <p class="stamp-font text-lg">&copy; 2025 The Cozy Loaf. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Dark Mode Toggle Button -->
+    <button id="dark-mode-toggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Animate on Scroll (AOS) JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Three.js (for 3D Showcase) -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js"
+        }
+    }
+    </script>
+
+    <!-- Main Application JavaScript -->
+    <script type="module">
+        // Import Three.js
+        import * as THREE from 'three';
+    
+        /* ---------------------------------- */
+        /* --- 1. AOS Initialization --- */
+        /* ---------------------------------- */
+        AOS.init({
+            duration: 800, // Animation duration
+            once: true, // Only animate once
+            offset: 50, // Offset from trigger point
+        });
+
+        /* ---------------------------------- */
+        /* --- 2. Smooth Scrolling --- */
+        /* ---------------------------------- */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        /* ---------------------------------- */
+        /* --- 3. Oven Countdown Timer --- */
+        /* ---------------------------------- */
+        const countdownElement = document.getElementById('oven-countdown');
+        let timeInSeconds = 15 * 60; // 15 minutes
+
+        function updateTimer() {
+            const minutes = Math.floor(timeInSeconds / 60);
+            const seconds = timeInSeconds % 60;
+            
+            // Format as MM:SS
+            countdownElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeInSeconds > 0) {
+                timeInSeconds--;
+            } else {
+                // Reset timer (or change item)
+                timeInSeconds = 15 * 60;
+                document.getElementById('oven-item').textContent = "Chocolate Croissants";
+            }
+        }
+        // Update timer every second
+        setInterval(updateTimer, 1000);
+        
+        /* ---------------------------------- */
+        /* --- 4. Dark Mode Toggle --- */
+        /* ---------------------------------- */
+        const toggleButton = document.getElementById('dark-mode-toggle');
+        const toggleIcon = toggleButton.querySelector('i');
+        const html = document.documentElement;
+
+        // Check for saved preference in localStorage
+        if (localStorage.getItem('theme') === 'dark') {
+            html.classList.add('dark');
+            toggleIcon.classList.remove('fa-moon');
+            toggleIcon.classList.add('fa-sun');
+        }
+
+        toggleButton.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            
+            if (html.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                toggleIcon.classList.remove('fa-moon');
+                toggleIcon.classList.add('fa-sun');
+            } else {
+                localStorage.setItem('theme', 'light');
+                toggleIcon.classList.remove('fa-sun');
+                toggleIcon.classList.add('fa-moon');
+            }
+        });
+        
+        /* ---------------------------------- */
+        /* --- 5. Custom Cursor --- */
+        /* ---------------------------------- */
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorOutline = document.getElementById('cursor-outline');
+        
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            
+            // Use requestAnimationFrame for smoother animation
+            requestAnimationFrame(() => {
+                cursorDot.style.transform = `translate(${posX}px, ${posY}px)`;
+                cursorOutline.style.transform = `translate(${posX - 20}px, ${posY - 20}px)`; // Offset for center
+            });
+        });
+
+        /* ---------------------------------- */
+        /* --- 6. Welcome Popup Modal --- */
+        /* ---------------------------------- */
+        const welcomeModal = document.getElementById('welcome-modal');
+        const closeWelcomeBtn = document.getElementById('close-welcome');
+
+        // Show modal on page load if not previously dismissed
+        if (!localStorage.getItem('welcomeDismissed')) {
+            setTimeout(() => {
+                welcomeModal.classList.add('show');
+            }, 500); // Slight delay for smooth entrance
+        }
+
+        // Close modal on button click
+        closeWelcomeBtn.addEventListener('click', () => {
+            welcomeModal.classList.remove('show');
+            localStorage.setItem('welcomeDismissed', 'true');
+        });
+
+        // Close modal on overlay click
+        welcomeModal.addEventListener('click', (e) => {
+            if (e.target === welcomeModal) {
+                welcomeModal.classList.remove('show');
+                localStorage.setItem('welcomeDismissed', 'true');
+            }
+        });
+
+        /* ---------------------------------- */
+        /* --- 7. Three.js 3D Showcase --- */
+        /* ---------------------------------- */
+        
+        // Find the canvas element
+        const canvas = document.getElementById('muffin-canvas');
+        if (canvas) {
+            let scene, camera, renderer, muffin;
+            let isDragging = false;
+            let previousMousePosition = { x: 0, y: 0 };
+
+            function init3D() {
+                // 1. Scene
+                scene = new THREE.Scene();
+                
+                // Get current background color from CSS
+                const bgColor = getComputedStyle(document.body).getPropertyValue('--color-card-bg').trim() || '#ffffff';
+                scene.background = new THREE.Color(bgColor);
+
+                // 2. Camera
+                camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+                camera.position.z = 3;
+
+                // 3. Renderer
+                renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+                renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+                renderer.setPixelRatio(window.devicePixelRatio);
+
+                // 4. Lights
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+                scene.add(ambientLight);
+                const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+                directionalLight.position.set(1, 1, 1);
+                scene.add(directionalLight);
+
+                // 5. Create Muffin Geometry (Procedural)
+                muffin = new THREE.Group();
+                
+                // Muffin Base (Cupcake wrapper)
+                const baseMaterial = new THREE.MeshStandardMaterial({ color: 0xAB8476, roughness: 0.8 }); // Brownish
+                const baseGeometry = new THREE.CylinderGeometry(0.8, 1, 1, 16);
+                const muffinBase = new THREE.Mesh(baseGeometry, baseMaterial);
+                muffinBase.position.y = -0.5;
+                
+                // Muffin Top (The cake)
+                const topMaterial = new THREE.MeshStandardMaterial({ color: 0xF0E68C, roughness: 0.6 }); // Golden
+                const topGeometry = new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2); // Half-sphere
+                const muffinTop = new THREE.Mesh(topGeometry, topMaterial);
+                
+                muffin.add(muffinBase);
+                muffin.add(muffinTop);
+                scene.add(muffin);
+
+                // 6. Animation Loop
+                animate();
+                
+                // 7. Event Listeners
+                canvas.addEventListener('mousedown', onMouseDown);
+                window.addEventListener('mouseup', onMouseUp);
+                window.addEventListener('mousemove', onMouseMove);
+                window.addEventListener('resize', onWindowResize);
+            }
+
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                // Auto-rotate if not dragging
+                if (!isDragging && muffin) {
+                    muffin.rotation.y += 0.005;
+                }
+                
+                renderer.render(scene, camera);
+            }
+
+            function onWindowResize() {
+                // Check if canvas element is still in the DOM
+                if (!canvas.isConnected) {
+                    window.removeEventListener('resize', onWindowResize);
+                    return;
+                }
+                
+                const width = canvas.clientWidth;
+                const height = canvas.clientHeight;
+                
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+                renderer.setSize(width, height);
+            }
+
+            // --- Mouse Drag Controls ---
+            function onMouseDown(e) {
+                isDragging = true;
+                previousMousePosition.x = e.clientX;
+                previousMousePosition.y = e.clientY;
+            }
+            
+            function onMouseUp() {
+                isDragging = false;
+            }
+            
+            function onMouseMove(e) {
+                if (!isDragging || !muffin) return;
+                
+                const deltaX = e.clientX - previousMousePosition.x;
+                const deltaY = e.clientY - previousMousePosition.y;
+
+                muffin.rotation.y += deltaX * 0.01;
+                muffin.rotation.x += deltaY * 0.01;
+                
+                previousMousePosition.x = e.clientX;
+                previousMousePosition.y = e.clientY;
+            }
+
+            // Initialize the 3D scene
+            init3D();
+        }
+
+        /* ---------------------------------- */
+        /* --- 8. Proofing Up-Counter --- */
+        /* ---------------------------------- */
+        const proofingTimerElement = document.getElementById('proofing-timer');
+        if (proofingTimerElement) {
+            let proofingTimeInSeconds = 0;
+
+            function updateProofingTimer() {
+                proofingTimeInSeconds++;
+                
+                const hours = Math.floor(proofingTimeInSeconds / 3600);
+                const minutes = Math.floor((proofingTimeInSeconds % 3600) / 60);
+                const seconds = proofingTimeInSeconds % 60;
+                
+                // Format as HH:MM:SS
+                proofingTimerElement.textContent = 
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+            
+            // Update timer every second
+            setInterval(updateProofingTimer, 1000);
+        }
+
+    </script>
+
+</body>
+</html>
